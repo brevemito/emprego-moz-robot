@@ -6,7 +6,7 @@
    Para forçar todos os telemóveis a buscar ficheiros novos, aumente VERSION.
    ========================================================================= */
 
-const VERSION = "bm-v2";
+const VERSION = "bm-v3";
 const SHELL = [
   "./",
   "index.html",
@@ -14,6 +14,7 @@ const SHELL = [
   "bolsas.css",
   "design.css",
   "novidades.css",
+  "imagens.css",
   "app.js",
   "extras.js",
   "bolsas.js",

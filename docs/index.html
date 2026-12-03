@@ -29,6 +29,8 @@
 <link rel="stylesheet" href="bolsas.css">
 <link rel="stylesheet" href="design.css">
 <link rel="stylesheet" href="novidades.css">
+<link rel="stylesheet" href="imagens.css">
+<link rel="preload" as="image" href="foto-mercado.webp">
 <link rel="manifest" href="manifest.webmanifest">
 <script data-goatcounter="https://brevemito.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
@@ -385,6 +387,21 @@
 </div>
 
 <!-- ===================== CONTEÚDO ===================== -->
+<section class="wrap caminhos" aria-label="Escolha o seu caminho">
+  <a class="caminho" href="#vagas" data-nav="vagas">
+    <img src="foto-escritorio.webp" alt="" width="720" height="480" loading="lazy">
+    <span class="caminho-txt"><span class="caminho-tag">Emprego</span><b>Vagas em empresas e organizações</b><small>Gestão, finanças, logística, consultoria e mais.</small></span>
+  </a>
+  <a class="caminho" href="#vagas" data-nav="vagas">
+    <img src="foto-tecnicos.webp" alt="" width="720" height="480" loading="lazy">
+    <span class="caminho-txt"><span class="caminho-tag">Técnicos e estágios</span><b>Engenharia, construção e manutenção</b><small>Oportunidades para técnicos e recém-formados.</small></span>
+  </a>
+  <a class="caminho bolsas" href="#bolsas" data-nav="bolsas">
+    <img src="foto-bolsas-card.webp" alt="" width="720" height="480" loading="lazy">
+    <span class="caminho-txt"><span class="caminho-tag">Bolsas de estudo</span><b>Bolsas para moçambicanos</b><small>Com prazos e requisitos de cada bolsa.</small></span>
+  </a>
+</section>
+
 <main class="wrap" id="conteudo" tabindex="-1">
 
   <nav class="tabs" role="tablist" aria-label="Secções">
@@ -437,6 +454,15 @@
   </section>
 
   <section id="panel-bolsas" role="tabpanel" aria-labelledby="tab-bolsas" hidden>
+
+    <div class="bolsas-banner">
+      <img src="foto-bolsas.webp" alt="Estudante recém-formada com o diploma" width="1200" height="800" loading="lazy">
+      <div class="bolsas-banner-txt">
+        <h2>Estude com uma bolsa</h2>
+        <p>Bolsas de estudo abertas a moçambicanos, reunidas de fontes oficiais. Confirme sempre os requisitos no site de quem oferece a bolsa.</p>
+        <p>Nenhuma bolsa verdadeira pede dinheiro para se candidatar.</p>
+      </div>
+    </div>
 
     <div id="bolsa-soon" class="soon-strip" hidden>
       <p class="soon-title"><span class="soon-icon" aria-hidden="true">⏳</span> Terminam em breve</p>
