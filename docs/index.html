@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="design.css">
 <link rel="stylesheet" href="novidades.css">
 <link rel="stylesheet" href="imagens.css">
+<link rel="stylesheet" href="menu-brevemito.css">
 <link rel="preload" as="image" href="foto-mercado.webp">
 <link rel="manifest" href="manifest.webmanifest">
 <script data-goatcounter="https://brevemito.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -281,6 +282,79 @@
 <body>
 
 <a class="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+
+<!-- ===================== MENU DO BREVEMITO.COM ===================== -->
+<nav class="bm-menu" id="bm-menu" aria-label="Menu do Brevemito">
+  <div class="bm-menu-inner">
+    <button type="button" class="bm-menu-btn" aria-expanded="false" aria-controls="bm-menu-list">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      Menu do Brevemito
+    </button>
+    <ul class="bm-menu-list" id="bm-menu-list">
+      <li><a href="https://brevemito.com/">INICIO</a></li>
+      <li><a href="https://brevemito.com/quizzes/">Quizzes</a></li>
+      <li class="bm-actual"><a href="https://vagas.brevemito.com">Emprego <svg class="bm-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></a>
+        <ul class="bm-sub">
+          <li><a href="https://brevemito.com/anunciar-vaga/">Anunciar Vaga</a></li>
+        </ul>
+      </li>
+      <li><a href="https://brevemito.com/capitais-do-mundo-jogo-educativo-multiplayer/">JOGOS <svg class="bm-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></a>
+        <ul class="bm-sub">
+          <li><a href="https://brevemito.com/mozquiz-arena/">MozQuiz Arena</a></li>
+          <li><a href="https://brevemito.com/brevemito-atlas/">Brevemito Atlas</a></li>
+          <li><a href="https://brevemito.com/brevemito-python/">Brevemito Python</a></li>
+          <li><a href="https://brevemito.com/%e2%9a%a1-jamal-powerlab/">⚡ Jamal PowerLab</a></li>
+        </ul>
+      </li>
+      <li><a href="https://brevemito.com/contacto/">Contacto</a></li>
+      <li><a href="https://brevemito.com/formacao-profissional/">Formação Profissional <svg class="bm-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></a>
+        <ul class="bm-sub">
+          <li><a href="https://circuitos.brevemito.com">⚡ Circuitos Eléctricos</a></li>
+          <li><a href="https://brevemito.com/842-2/">Exame de Física</a></li>
+          <li><a href="https://brevemito.com/definir-as-grandezas-eletricas/">Definir as Grandezas Elétricas</a></li>
+          <li><a href="https://brevemito.com/actividades-medicoes-eletricas/">Actividades – Medições Elétricas</a></li>
+          <li><a href="https://leitura.brevemito.com">📖 Leitura Paulatina</a></li>
+        </ul>
+      </li>
+      <li><a href="https://brevemito.com/xadrez/">Xadrez <svg class="bm-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></a>
+        <ul class="bm-sub">
+          <li><a href="https://leitura.brevemito.com/#desafio">♟️ Desafio de xadrez do dia</a></li>
+        </ul>
+      </li>
+      <li><a href="https://brevemito.com/loja/">Loja <svg class="bm-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></a>
+        <ul class="bm-sub">
+          <li><a href="https://brevemito.com/minha-conta/">Minha conta</a></li>
+          <li><a href="https://brevemito.com/carrinho/">Carrinho</a></li>
+          <li><a href="https://brevemito.com/finalizar-compra/">Finalização de compra</a></li>
+          <li><a href="https://brevemito.com/minha-conta/downloads/">Downloads</a></li>
+        </ul>
+      </li>
+      <li><a href="https://brevemito.com/sobre/">Sobre <svg class="bm-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></a>
+        <ul class="bm-sub">
+          <li><a href="https://brevemito.com/cookie-policy/">Cookie Policy</a></li>
+        </ul>
+      </li>
+      <li><a href="https://brevemito.com/eventos/">Torneios de Xadrez <svg class="bm-seta" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5"/></svg></a>
+        <ul class="bm-sub">
+          <li><a href="https://brevemito.com/olimpiada-de-xadrez-2026/">Moçambique na Olimpíada de Xadrez 2026</a></li>
+          <li><a href="https://brevemito.com/publicar-um-evento/">Publicar um evento</a></li>
+        </ul>
+      </li>
+      <li><a href="https://brevemito.com/brevemito-magazine/">BREVEMITO Magazine</a></li>
+    </ul>
+  </div>
+</nav>
+<script>
+(function () {
+  var nav = document.getElementById("bm-menu");
+  var btn = nav && nav.querySelector(".bm-menu-btn");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    var aberto = nav.classList.toggle("aberto");
+    btn.setAttribute("aria-expanded", aberto ? "true" : "false");
+  });
+})();
+</script>
 
 <!-- ===================== CABEÇALHO ===================== -->
 <header class="site-header" id="topo">
