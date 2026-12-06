@@ -1,5 +1,5 @@
 /* =========================================================================
-   emprego-moz-robot — funcionalidades para fazer as pessoas voltarem
+   emprego-moz-robot: funcionalidades para fazer as pessoas voltarem
    - Guardar vagas e bolsas (ficam neste aparelho) + painel "Guardadas"
    - Partilhar no WhatsApp com um toque
    - Etiqueta "Novo" e contador de novidades desde a última visita
@@ -376,4 +376,59 @@
   markNav();
   syncSaved();
   onScroll();
+})();
+
+/* =========================================================================
+   Banners Brevemito (Dezembro 2026)
+   - Troca a imagem antiga do canal de WhatsApp pelo banner novo
+   - Acrescenta o banner "Anuncie aqui" logo a seguir
+   Cada banner tem duas versões: compacta no telemóvel e larga no computador.
+   ========================================================================= */
+(function () {
+  "use strict";
+
+  var UP = "https://brevemito.com/wp-content/uploads/2026/12/";
+
+  function banner(link, novaJanela, rotulo, imgPequena, imgGrande, alt) {
+    var alvo = novaJanela ? ' target="_blank" rel="noopener"' : "";
+    return (
+      '<a href="' + link + '"' + alvo + ' aria-label="' + rotulo + '"' +
+      ' style="display:block;max-width:1200px;margin:24px auto;border-radius:6px;overflow:hidden;">' +
+        "<picture>" +
+          '<source media="(max-width: 700px)" srcset="' + UP + imgPequena + '">' +
+          '<img src="' + UP + imgGrande + '" alt="' + alt + '" width="1200" height="300" loading="lazy"' +
+          ' style="display:block;width:100%;height:auto;border:0;">' +
+        "</picture>" +
+      "</a>"
+    );
+  }
+
+  var canal = document.querySelector(".channel-banner");
+  if (!canal) return;
+
+  // 1) Canal de WhatsApp com o banner novo
+  canal.innerHTML = banner(
+    "https://whatsapp.com/channel/0029VbD9lut2Jl88G0igIL0O",
+    true,
+    "Seguir o canal Brevemito no WhatsApp",
+    "brevemito-canal-whatsapp-800x400-1.jpg",
+    "brevemito-canal-whatsapp-1200x300-1.jpg",
+    "Canal Brevemito no WhatsApp: vagas e exames resolvidos, directo no teu WhatsApp. Seguir o canal, grátis."
+  );
+
+  // 2) Banner "Anuncie aqui", logo a seguir
+  if (!document.querySelector(".bm-pub-banner")) {
+    var pub = document.createElement("section");
+    pub.className = "wrap bm-pub-banner";
+    pub.setAttribute("aria-label", "Publicidade no Brevemito");
+    pub.innerHTML = banner(
+      "mailto:info@brevemito.com?subject=Publicidade%20no%20Brevemito",
+      false,
+      "Anunciar no Brevemito: enviar e-mail para info@brevemito.com",
+      "brevemito-anuncie-aqui-800x400-1.jpg",
+      "brevemito-anuncie-aqui-1200x300-1.jpg",
+      "Publicidade no Brevemito: este espaço pode ser do seu negócio. Chegue a estudantes, candidatos a emprego e profissionais em Moçambique. Contacto: info@brevemito.com"
+    );
+    canal.parentNode.insertBefore(pub, canal.nextSibling);
+  }
 })();
