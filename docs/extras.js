@@ -379,21 +379,29 @@
 })();
 
 /* =========================================================================
-   Banners Brevemito (Dezembro 2026)
-   - Troca a imagem antiga do canal de WhatsApp pelo banner novo
-   - Acrescenta o banner "Anuncie aqui" logo a seguir
+   Publicidade Brevemito (Dezembro 2026)
+   Regras, para não cansar quem procura vagas:
+   1) Canal de WhatsApp: aparece UMA vez, dentro da lista de vagas, depois
+      da 6.ª vaga. A pessoa já viu o que veio procurar e está atenta; é o
+      melhor momento para lhe oferecer "receber vagas no telemóvel".
+      Depois de o ver, a barra flutuante do canal não aparece nessa visita
+      (não repetir a mesma mensagem).
+   2) Fim da página: só UM anúncio de cada vez. Alterna entre o curso de
+      inglês e o "Anuncie aqui", visita sim, visita não.
    Cada banner tem duas versões: compacta no telemóvel e larga no computador.
    ========================================================================= */
 (function () {
   "use strict";
 
   var UP = "https://brevemito.com/wp-content/uploads/2026/12/";
+  var DEPOIS_DA_VAGA = 6;
+  var KEY_ROTACAO = "bm_rotacao_anuncios";
 
   function banner(link, novaJanela, rotulo, imgPequena, imgGrande, alt) {
     var alvo = novaJanela ? ' target="_blank" rel="noopener"' : "";
     return (
       '<a href="' + link + '"' + alvo + ' aria-label="' + rotulo + '"' +
-      ' style="display:block;max-width:1200px;margin:24px auto;border-radius:6px;overflow:hidden;">' +
+      ' style="display:block;border-radius:6px;overflow:hidden;">' +
         "<picture>" +
           '<source media="(max-width: 700px)" srcset="' + UP + imgPequena + '">' +
           '<img src="' + UP + imgGrande + '" alt="' + alt + '" width="1200" height="300" loading="lazy"' +
@@ -403,24 +411,88 @@
     );
   }
 
-  var canal = document.querySelector(".channel-banner");
-  if (!canal) return;
+  // ---------- 1) Canal de WhatsApp dentro da lista de vagas ----------
 
-  // 1) Canal de WhatsApp com o banner novo
-  canal.innerHTML = banner(
-    "https://whatsapp.com/channel/0029VbD9lut2Jl88G0igIL0O",
-    true,
-    "Seguir o canal Brevemito no WhatsApp",
-    "brevemito-canal-whatsapp-800x400-1.jpg",
-    "brevemito-canal-whatsapp-1200x300-1.jpg",
-    "Canal Brevemito no WhatsApp: vagas e exames resolvidos, directo no teu WhatsApp. Seguir o canal, grátis."
-  );
+  var antigo = document.querySelector(".channel-banner");
+  if (antigo) antigo.parentNode.removeChild(antigo);
 
-  // 2) Banner "Anuncie aqui", logo a seguir
-  if (!document.querySelector(".bm-pub-banner")) {
+  var lista = document.getElementById("job-list");
+
+  function criarAnuncioCanal() {
+    var box = document.createElement("div");
+    box.className = "bm-anuncio-lista";
+    box.setAttribute("role", "complementary");
+    box.setAttribute("aria-label", "Canal Brevemito no WhatsApp");
+    box.style.cssText = "margin:18px 0;";
+    box.innerHTML = banner(
+      "https://whatsapp.com/channel/0029VbD9lut2Jl88G0igIL0O",
+      true,
+      "Seguir o canal Brevemito no WhatsApp",
+      "brevemito-canal-whatsapp-800x400-1.jpg",
+      "brevemito-canal-whatsapp-1200x300-1.jpg",
+      "Canal Brevemito no WhatsApp: vagas e exames resolvidos, directo no teu WhatsApp. Seguir o canal, grátis."
+    );
+    vigiar(box);
+    return box;
+  }
+
+  function colocarNaLista() {
+    if (!lista) return;
+    var cartoes = lista.querySelectorAll(":scope > .job-card");
+    var existente = lista.querySelector(":scope > .bm-anuncio-lista");
+    if (cartoes.length <= DEPOIS_DA_VAGA) {
+      if (existente) existente.parentNode.removeChild(existente);
+      return;
+    }
+    var referencia = cartoes[DEPOIS_DA_VAGA - 1];
+    if (existente && existente.previousElementSibling === referencia) return;
+    var box = existente || criarAnuncioCanal();
+    referencia.parentNode.insertBefore(box, referencia.nextSibling);
+  }
+
+  // Depois de ver o anúncio, esconde a barra flutuante do canal nesta visita.
+  var estiloBarra = document.createElement("style");
+  estiloBarra.textContent = "body.bm-canal-visto #channel-bar{display:none!important}";
+  document.head.appendChild(estiloBarra);
+
+  function vigiar(box) {
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting) {
+          document.body.classList.add("bm-canal-visto");
+          io.disconnect();
+        }
+      });
+    }, { threshold: 0.6 });
+    io.observe(box);
+  }
+
+  if (lista) {
+    colocarNaLista();
+    if (window.MutationObserver) {
+      new MutationObserver(colocarNaLista).observe(lista, { childList: true });
+    }
+  }
+
+  // ---------- 2) Fim da página: um anúncio de cada vez ----------
+
+  var curso = document.querySelector(".bm-curso-ingles");
+  var visita = 0;
+  try {
+    visita = (parseInt(window.localStorage.getItem(KEY_ROTACAO), 10) || 0) + 1;
+    window.localStorage.setItem(KEY_ROTACAO, String(visita));
+  } catch (e) {
+    visita = Math.random() < 0.5 ? 1 : 2;
+  }
+
+  var mostrarPublicidade = !curso || visita % 2 === 0;
+
+  if (mostrarPublicidade && !document.querySelector(".bm-pub-banner")) {
     var pub = document.createElement("section");
     pub.className = "wrap bm-pub-banner";
     pub.setAttribute("aria-label", "Publicidade no Brevemito");
+    pub.style.cssText = "max-width:1140px;margin:2.5rem auto;padding:0 20px;";
     pub.innerHTML = banner(
       "mailto:info@brevemito.com?subject=Publicidade%20no%20Brevemito",
       false,
@@ -429,6 +501,13 @@
       "brevemito-anuncie-aqui-1200x300-1.jpg",
       "Publicidade no Brevemito: este espaço pode ser do seu negócio. Chegue a estudantes, candidatos a emprego e profissionais em Moçambique. Contacto: info@brevemito.com"
     );
-    canal.parentNode.insertBefore(pub, canal.nextSibling);
+    if (curso) {
+      curso.parentNode.insertBefore(pub, curso);
+      curso.hidden = true;
+      curso.style.display = "none";
+    } else {
+      var rodape = document.querySelector(".site-footer");
+      if (rodape) rodape.parentNode.insertBefore(pub, rodape);
+    }
   }
 })();
